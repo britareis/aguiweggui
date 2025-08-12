@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои услуги - Продюсирование, воронки, ИИ автоматизация</title>
+    <meta name="description" content="Профессиональные услуги: создание воронок продаж, постановка голоса, внедрение ИИ в бизнес">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Additional styles for services page */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 107, 107, 0.3);
+            box-shadow: 0 25px 50px rgba(255, 107, 107, 0.1);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(255, 217, 61, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 24px;
+        }
+
+        .service-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 16px;
+        }
+
+        .service-description {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 24px;
+            font-size: 16px;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .service-features li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 15px;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            color: #4ade80;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .service-price {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .price-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-amount {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .price-period {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .process-section {
+            padding: 120px 0;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .process-step::after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: -20px;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+            opacity: 0.5;
+        }
+
+        .process-step:last-child::after {
+            display: none;
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 auto 24px;
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #1a1a2e;
+            border: 2px solid #ffd93d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #ffd93d;
+        }
+
+        .process-step h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .process-step p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.5;
+        }
+
+        .faq-section {
+            padding: 120px 0;
+            background: #0a0a0a;
+        }
+
+        .faq-grid {
+            display: grid;
+            gap: 20px;
+            margin-top: 60px;
+        }
+
+        .faq-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 24px 32px;
+            text-align: left;
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .faq-icon {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+            color: #ff6b6b;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+        }
+
+        .faq-answer-content {
+            padding: 0 32px 24px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .guarantee-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(255, 217, 61, 0.1));
+            text-align: center;
+        }
+
+        .guarantee-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .guarantee-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 24px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .process-steps {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .process-step::after {
+                display: none;
+            }
+
+            .service-card {
+                padding: 30px 24px;
+            }
+
+            .service-price {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <span>ЕГОР</span>
+                    <span class="logo-accent">PROD</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Про меня</a></li>
+                    <li><a href="history.html" class="nav-link">История</a></li>
+                    <li><a href="services.html" class="nav-link active">Услуги</a></li>
+                </ul>
+                <button class="burger" id="burger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" style="min-height: 60vh;">
+        <div class="container">
+            <div class="hero-content" style="grid-template-columns: 1fr; text-align: center;">
+                <div>
+                    <div class="hero-badge">
+                        <span>Мои услуги • Результат за 30 дней • Гарантия возврата</span>
+                    </div>
+                    <h1 class="hero-title">
+                        Что я могу для<br>
+                        <span class="accent">твоего бизнеса</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Полный спектр услуг по продюсированию, созданию воронок<br>
+                        и внедрению ИИ для автоматизации процессов
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="solution" style="padding: 120px 0; background: #0a0a0a;">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Мои услуги</h2>
+                <p class="section-subtitle">Выберите то, что поможет вашему бизнесу расти</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1: Sales Funnels -->
+                <div class="service-card">
+                    <div class="service-icon">🚀</div>
+                    <h3>Прогревочные воронки</h3>
+                    <p class="service-description">
+                        Создаю системы продаж, которые работают 24/7. От написания текстов до настройки автоматизации.
+                    </p>
+                    <ul class="service-features">
+                        <li>Анализ ниши и конкурентов</li>
+                        <li>Написание прогревочных текстов</li>
+                        <li>Создание лендингов и сайтов</li>
+                        <li>Настройка email-автоворонок</li>
+                        <li>A/B тестирование и оптимизация</li>
+                    </ul>
+                    <div class="service-price">
+                        <div class="price-info">
+                            <span class="price-amount">от 50,000₽</span>
+                            <span class="price-period">за проект</span>
+                        </div>
+                        <a href="https://t.me/britonlyprod" class="btn btn-primary">Заказать</a>
+                    </div>
+                </div>
+
+                <!-- Service 2: Voice Training -->
+                <div class="service-card">
+                    <div class="service-icon">🎤</div>
+                    <h3>Постановка голоса</h3>
+                    <p class="service-description">
+                        Научу говорить так, чтобы тебя слушали и покупали. Работа с голосом для продаж и выступлений.
+                    </p>
+                    <ul class="service-features">
+                        <li>Диагностика текущего голоса</li>
+                        <li>Упражнения для дикции и дыхания</li>
+                        <li>Работа с интонациями для продаж</li>
+                        <li>Практика на реальных скриптах</li>
+                        <li>Записи до/после для контроля</li>
+                    </ul>
+                    <div class="service-price">
+                        <div class="price-info">
+                            <span class="price-amount">от 25,000₽</span>
+                            <span class="price-period">за курс</span>
+                        </div>
+                        <a href="https://t.me/britonlyprod" class="btn btn-primary">Записаться</a>
+                    </div>
+                </div>
+
+                <!-- Service 3: AI Implementation -->
+                <div class="service-card">
+                    <div class="service-icon">🤖</div>
+                    <h3>Внедрение ИИ</h3>
+                    <p class="service-description">
+                        Автоматизирую рутинные процессы с помощью нейросетей. Создание ИИ-сотрудников и чат-ботов.
+                    </p>
+                    <ul class="service-features">
+                        <li>ИИ-ассистенты для клиентского сервиса</li>
+                        <li>Автоматизация создания контента</li>
+                        <li>Чат-боты для Telegram и WhatsApp</li>
+                        <li>ИИ для анализа данных и аналитики</li>
+                        <li>Обучение команды работе с ИИ</li>
+                    </ul>
+                    <div class="service-price">
+                        <div class="price-info">
+                            <span class="price-amount">от 75,000₽</span>
+                            <span class="price-period">за внедрение</span>
+                        </div>
+                        <a href="https://t.me/britonlyprod" class="btn btn-primary">Обсудить</a>
+                    </div>
+                </div>
+
+                <!-- Service 4: Content Writing -->
+                <div class="service-card">
+                    <div class="service-icon">✍️</div>
+                    <h3>Написание текстов</h3>
+                    <p class="service-description">
+                        Создаю тексты, которые продают. От постов в соцсетях до лендингов и email-рассылок.
+                    </p>
+                    <ul class="service-features">
+                        <li>Посты для соцсетей и Telegram</li>
+                        <li>Тексты для лендингов и сайтов</li>
+                        <li>Email-рассылки и автоворонки</li>
+                        <li>Рекламные креативы</li>
+                        <li>Скрипты для видео и вебинаров</li>
+                    </ul>
+                    <div class="service-price">
+                        <div class="price-info">
+                            <span class="price-amount">от 15,000₽</span>
+                            <span class="price-period">за пакет</span>
+                        </div>
+                        <a href="https://t.me/britonlyprod" class="btn btn-primary">Заказать</a>
+                    </div>
+                </div>
+
+                <!-- Service 5: Website Creation -->
+                <div class="service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>Создание сайтов</h3>
+                    <p class="service-description">
+                        Разрабатываю сайты, которые конвертируют посетителей в клиентов. Современный дизайн и технологии.
+                    </p>
+                    <ul class="service-features">
+                        <li>Лендинги под запуски</li>
+                        <li>Корпоративные сайты</li>
+                        <li>Интернет-магазины</li>
+                        <li>Интеграция с CRM и аналитикой</li>
+                        <li>Мобильная адаптация</li>
+                    </ul>
+                    <div class="service-price">
+                        <div class="price-info">
+                            <span class="price-amount">от 30,000₽</span>
+                            <span class="price-period">за сайт</span>
+                        </div>
+                        <a href="https://t.me/britonlyprod" class="btn btn-primary">Заказать</a>
+                    </div>
+                </div>
+
+                <!-- Service 6: Full Production -->
+                <div class="service-card">
+                    <div class="service-icon">👑</div>
+                    <h3>Полное продюсирование</h3>
+                    <p class="service-description">
+                        Беру твой проект под полное управление. От стратегии до реализации и масштабирования.
+                    </p>
+                    <ul class="service-features">
+                        <li>Разработка стратегии запуска</li>
+                        <li>Создание всех материалов</li>
+                        <li>Управление командой</li>
+                        <li>Контроль всех процессов</li>
+                        <li>Гарантия результата</li>
+                    </ul>
+                    <div class="service-price">
+                        <div class="price-info">
+                            <span class="price-amount">от 200,000₽</span>
+                            <span class="price-period">за проект</span>
+                        </div>
+                        <a href="https://t.me/britonlyprod" class="btn btn-primary">Обсудить</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Как мы работаем</h2>
+                <p class="section-subtitle">Проверенный алгоритм от заявки до результата</p>
+            </div>
+
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-icon">
+                        📞
+                        <div class="step-number">1</div>
+                    </div>
+                    <h3>Консультация</h3>
+                    <p>Обсуждаем твои цели, анализируем текущую ситуацию и определяем стратегию</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-icon">
+                        📋
+                        <div class="step-number">2</div>
+                    </div>
+                    <h3>Техническое задание</h3>
+                    <p>Составляем детальный план работ с четкими сроками и ключевыми метриками</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-icon">
+                        🔨
+                        <div class="step-number">3</div>
+                    </div>
+                    <h3>Реализация</h3>
+                    <p>Создаем все необходимые материалы и внедряем решения поэтапно</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-icon">
+                        📊
+                        <div class="step-number">4</div>
+                    </div>
+                    <h3>Тестирование</h3>
+                    <p>Проводим тесты, собираем данные и оптимизируем для лучших результатов</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-icon">
+                        🚀
+                        <div class="step-number">5</div>
+                    </div>
+                    <h3>Запуск</h3>
+                    <p>Полный запуск системы и передача всех материалов с инструкциями</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-icon">
+                        📈
+                        <div class="step-number">6</div>
+                    </div>
+                    <h3>Поддержка</h3>
+                    <p>30 дней бесплатной поддержки и консультаций для достижения результата</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Частые вопросы</h2>
+                <p class="section-subtitle">Ответы на самые популярные вопросы о сотрудничестве</p>
+            </div>
+
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Сколько времени занимает создание воронки?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Обычно полная воронка создается за 2-3 недели. Простые лендинги — за 5-7 дней. Все зависит от сложности проекта и количества интеграций.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Даете ли вы гарантию результата?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Да, на все услуги предоставляется гарантия. Если в течение 30 дней не получите заявленного результата — вернем 100% стоимости.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Работаете ли с малым бизнесом?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Конечно! У нас есть пакеты для разных бюджетов. Можем адаптировать услуги под стартапы и небольшие компании.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Можно ли работать удаленно?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Да, 90% проектов ведем удаленно. Используем современные инструменты для коммуникации и совместной работы.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Включена ли техническая поддержка?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Да, первые 30 дней поддержка включена в стоимость. Далее можем предложить пакеты технического сопровождения.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Как происходит оплата?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            50% предоплата для старта работ, 50% по готовности. Возможна рассрочка на крупные проекты. Работаем по договору.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantee Section -->
+    <section class="guarantee-section">
+        <div class="container">
+            <div class="guarantee-content">
+                <div class="guarantee-icon">🛡️</div>
+                <h2>Гарантия результата</h2>
+                <p>Если в течение 30 дней вы не получите заявленного результата, мы вернем 100% стоимости услуг. Без вопросов и бюрократии.</p>
+                <a href="https://t.me/britonlyprod" class="btn btn-primary btn-large">
+                    Начать сотрудничество
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Готов масштабировать твой бизнес?</h2>
+                <p>Запишись на бесплатную консультацию и получи план роста</p>
+                
+                <div class="cta-benefits">
+                    <div class="cta-benefit">
+                        <span class="benefit-icon">🎯</span>
+                        <span>Персональная стратегия</span>
+                    </div>
+                    <div class="cta-benefit">
+                        <span class="benefit-icon">💰</span>
+                        <span>Расчет ROI и окупаемости</span>
+                    </div>
+                    <div class="cta-benefit">
+                        <span class="benefit-icon">🚀</span>
+                        <span>План быстрого старта</span>
+                    </div>
+                </div>
+                
+                <a href="https://t.me/britonlyprod" class="btn btn-primary btn-large">
+                    Записаться на консультацию
+                </a>
+                
+                <div class="urgency-final">
+                    🔥 Бесплатных консультаций осталось: 3
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="logo">
+                        <span>ЕГОР</span>
+                        <span class="logo-accent">PROD</span>
+                    </div>
+                    <p>Продюсирование • Воронки • ИИ</p>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="https://t.me/britonlyprod" class="footer-link">
+                        <span>📱</span>
+                        <span>Telegram</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Егор PROD. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // FAQ Accordion functionality
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.parentElement;
+                const isActive = faqItem.classList.contains('active');
+                
+                // Close all FAQ items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

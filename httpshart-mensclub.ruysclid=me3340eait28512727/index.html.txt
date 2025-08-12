@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Егор - Продюсер нового поколения | Запуски, воронки, ИИ</title>
+    <meta name="description" content="16-летний продюсер, который поможет получить поток клиентов за 30 дней без слива бюджета">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <span>ЕГОР</span>
+                    <span class="logo-accent">PROD</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link active">Про меня</a></li>
+                    <li><a href="history.html" class="nav-link">История</a></li>
+                    <li><a href="services.html" class="nav-link">Услуги</a></li>
+                </ul>
+                <button class="burger" id="burger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span>16 лет • 15+ обучений • 4+ года опыта</span>
+                </div>
+                <h1 class="hero-title">
+                    Получи поток клиентов<br>
+                    <span class="accent">за 30 дней</span><br>
+                    без слива бюджета
+                </h1>
+                <p class="hero-subtitle">
+                    Создаю прогревочные воронки, внедряю ИИ в бизнес<br>
+                    и помогаю поставить голос для продаж
+                </p>
+                <div class="hero-cta">
+                    <a href="#lead-magnet" class="btn btn-primary">
+                        Получить бесплатный чек-лист
+                    </a>
+                    <a href="https://t.me/britonlyprod" class="btn btn-secondary">
+                        Написать в Telegram
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-card">
+                    <div class="card-icon">🚀</div>
+                    <div class="card-text">Автоматизация с ИИ</div>
+                </div>
+                <div class="floating-card" style="animation-delay: 0.5s;">
+                    <div class="card-icon">💰</div>
+                    <div class="card-text">Рост продаж</div>
+                </div>
+                <div class="floating-card" style="animation-delay: 1s;">
+                    <div class="card-icon">🎯</div>
+                    <div class="card-text">Точные воронки</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Знакомые проблемы?</h2>
+                <p class="section-subtitle">95% предпринимателей сталкиваются с этим</p>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">😤</div>
+                    <h3>Сливаешь бюджет на рекламу</h3>
+                    <p>Запускаешь объявления, тратишь деньги, а клиенты не приходят. Каждый день без результата — потерянная прибыль.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">📝</div>
+                    <h3>Тексты не продают</h3>
+                    <p>Пишешь посты, делаешь рассылки, но люди не откликаются. Нет системы, которая бы работала на автопилоте.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">⏰</div>
+                    <h3>Тратишь время впустую</h3>
+                    <p>Делаешь всё вручную, отвечаешь на одни и те же вопросы. Нет времени на развитие бизнеса.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution">
+        <div class="container">
+            <div class="solution-content">
+                <div class="solution-text">
+                    <h2>Моя система работает за 3 шага</h2>
+                    <p>Проверенная методика, которая приносит результат уже через неделю</p>
+                    
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-number">01</div>
+                            <div class="step-content">
+                                <h3>Анализ и стратегия</h3>
+                                <p>Разбираю твою нишу и аудиторию за 24 часа. Создаю персональную стратегию привлечения клиентов.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">02</div>
+                            <div class="step-content">
+                                <h3>Создание системы</h3>
+                                <p>Пишу прогревочные тексты, создаю воронку и внедряю ИИ для автоматизации процессов.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">03</div>
+                            <div class="step-content">
+                                <h3>Запуск и масштабирование</h3>
+                                <p>Запускаем систему и получаем первых клиентов за 7 дней. Масштабируем успешные связки.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="solution-image">
+                    <div class="metrics-card">
+                        <div class="metric">
+                            <span class="metric-number">30</span>
+                            <span class="metric-label">дней до результата</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-number">3x</span>
+                            <span class="metric-label">рост конверсии</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-number">24/7</span>
+                            <span class="metric-label">работа системы</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lead Magnet -->
+    <section id="lead-magnet" class="lead-magnet">
+        <div class="container">
+            <div class="lead-magnet-content">
+                <div class="lead-magnet-text">
+                    <h2>Скачай чек-лист "5 шагов к прогревочной воронке"</h2>
+                    <p>Получи готовый план создания системы, которая продает за тебя 24/7</p>
+                    
+                    <div class="benefits">
+                        <div class="benefit">
+                            <span class="benefit-icon">✅</span>
+                            <span>Формула заголовка, который цепляет за 3 секунды</span>
+                        </div>
+                        <div class="benefit">
+                            <span class="benefit-icon">✅</span>
+                            <span>7 шаблонов прогревочных текстов</span>
+                        </div>
+                        <div class="benefit">
+                            <span class="benefit-icon">✅</span>
+                            <span>Как быть всегда быть в ресурсе</span>
+                        </div>
+                        <div class="benefit">
+                            <span class="benefit-icon">✅</span>
+                            <span>Чек-лист по внедрению ИИ в воронку</span>
+                        </div>
+                        <div class="benefit">
+                            <span class="benefit-icon">✅</span>
+                            <span>Секретные триггеры для усиления срочности</span>
+                        </div>
+                    </div>
+                    
+                    <div class="price-block">
+                        <div class="old-price">Обычная цена: 2,990₽</div>
+                        <div class="new-price">Сегодня: Бесплатно</div>
+                    </div>
+                </div>
+                
+                <div class="lead-form">
+                    <div class="form-header">
+                        <h3>Получить чек-лист</h3>
+                        <p>Заполните форму и получите материалы на почту</p>
+                    </div>
+                    
+         <form class="form" id="leadForm">
+    <input type="text" name="name" placeholder="Ваше имя" required>
+    <input type="text" name="telegram" placeholder="Ваш Telegram (например: @username)" required>
+    
+    <button type="submit" class="btn btn-primary btn-full">
+        Получить бесплатно
+    </button>
+</form>
+                    
+                    <div class="urgency">
+                        ⚡ Только первые 50 человек получат бонус: разбор ниши
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="social-proof">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Результаты клиентов</h2>
+                <p class="section-subtitle">Реальные кейсы за последние 3 месяца</p>
+            </div>
+            
+            <div class="testimonials">
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"Увеличил поток заявок в 4 раза за месяц. Теперь отбираю клиентов, а не ищу их!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <div class="author-name">Михаил</div>
+                            <div class="author-role">Коуч по продажам</div>
+                        </div>
+                        <div class="result">
+                            <span>+400%</span>
+                            <small>заявок</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"Выручка выросла на 200% благодаря новой воронке. ИИ сэкономил 15 часов в неделю"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <div class="author-name">Анна</div>
+                            <div class="author-role">Инфобизнес</div>
+                        </div>
+                        <div class="result">
+                            <span>+200%</span>
+                            <small>выручки</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"Внедрил ИИ и сократил время на работу с клиентами в 2 раза. Освободил время для семьи"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <div class="author-name">Дмитрий</div>
+                            <div class="author-role">Услуги ремонта</div>
+                        </div>
+                        <div class="result">
+                            <span>-50%</span>
+                            <small>времени</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Готов получить свой поток клиентов?</h2>
+                <p>Забронируй бесплатную консультацию и получи план по росту твоего бизнеса</p>
+                
+                <div class="cta-benefits">
+                    <div class="cta-benefit">
+                        <span class="benefit-icon">🎯</span>
+                        <span>Разберем твою нишу</span>
+                    </div>
+                    <div class="cta-benefit">
+                        <span class="benefit-icon">📈</span>
+                        <span>Найдем точки роста</span>
+                    </div>
+                    <div class="cta-benefit">
+                        <span class="benefit-icon">🚀</span>
+                        <span>Составим план действий</span>
+                    </div>
+                </div>
+                
+                <a href="https://t.me/britonlyprod" class="btn btn-primary btn-large">
+                    Записаться на консультацию
+                </a>
+                
+                <div class="urgency-final">
+                    🔥 Записываю только 5 человек в день
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="logo">
+                        <span>ЕГОР</span>
+                        <span class="logo-accent">PROD</span>
+                    </div>
+                    <p>Продюсирование • Воронки • ИИ</p>
+                </div>
+                
+                <div class="footer-links">
+                    <a href="https://t.me/britonlyprod" class="footer-link">
+                        <span>📱</span>
+                        <span>Telegram</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Егор PROD. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
